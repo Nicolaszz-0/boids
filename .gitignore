@@ -1,0 +1,6 @@
+// Build related files
+build/
+*.o
+*.obj
+*.exe
+*.out
