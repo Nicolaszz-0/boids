@@ -56,19 +56,21 @@ int main(){
     predator->max_speed = 220.0f;
     predator->acceleration = 1.02f;
     predator->reactivity = 7.0f;
-    // Slider for ally perception radius 
+    // Slider for ally distance threshold
     slider_t *sliders = malloc(sizeof(slider_t));
     sliders[0].track = (SDL_Rect){50, HEIGHT - 60, 200, 10};
     sliders[0].handle = (SDL_Rect){50, HEIGHT - 65, 20, 20};
     sliders[0].min_value = 10.0f;
     sliders[0].max_value = 100.0f;
     sliders[0].current_value = 50.0f;
-    float *linked_variables = malloc(sizeof(float)*BOID_COUNT);
+    float **linked_variables = malloc(sizeof(float*)*BOID_COUNT);
     for(int i=0; i<BOID_COUNT; i++){
-        linked_variables[i] = boids[i].ally_perception_radius;
+        linked_variables[i] = &boids[i].distance_threshold;
     }
     sliders[0].linked_variables = linked_variables;
+    sliders[0].linked_variable_count = BOID_COUNT;
     sliders[0].is_dragging = false;
+    set_handle_to_value(&sliders[0], boids[0].distance_threshold);
 
     // UPDATE
     SDL_Event event;
@@ -85,13 +87,13 @@ int main(){
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
 
-        draw_sliders(renderer, sliders, 1);
-
         update_predator(predator, boids, 1, BOID_COUNT, 0.016f);
         draw_predators_batch(renderer, predator, 1, COLOR_RED);
 
         update_boids(boids, predator, BOID_COUNT, 1, 0.016f);
         draw_boids_batch(renderer, boids, BOID_COUNT, COLOR_WHITE);
+
+        draw_sliders(renderer, sliders, 1);
 
         SDL_RenderPresent(renderer);
         SDL_Delay(16); // ~60 FPS
