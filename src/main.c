@@ -32,6 +32,7 @@ int main(){
     SDL_Window *window = SDL_CreateWindow("Boids", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, WIDTH, HEIGHT, 0);
     SDL_Renderer *renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
     boid_t *boids = malloc(BOID_COUNT * sizeof(boid_t));
+    // Boids initialization
     for (int i = 0; i < BOID_COUNT; i++) {
         boids[i].position.x = rand() % WIDTH;
         boids[i].position.y = rand() % HEIGHT;
@@ -45,6 +46,7 @@ int main(){
         boids[i].acceleration = 1.01f;
         boids[i].distance_threshold = 20.0f;
     }
+    // Predator initialization
     predator_t *predator = malloc(sizeof(predator_t));
     predator->position.x = WIDTH / 2;
     predator->position.y = HEIGHT / 2;
@@ -54,14 +56,18 @@ int main(){
     predator->max_speed = 220.0f;
     predator->acceleration = 1.02f;
     predator->reactivity = 7.0f;
-    // Slider for ally perception radius
+    // Slider for ally perception radius 
     slider_t *sliders = malloc(sizeof(slider_t));
     sliders[0].track = (SDL_Rect){50, HEIGHT - 60, 200, 10};
     sliders[0].handle = (SDL_Rect){50, HEIGHT - 65, 20, 20};
     sliders[0].min_value = 10.0f;
     sliders[0].max_value = 100.0f;
     sliders[0].current_value = 50.0f;
-    sliders[0].linked_variable = &boids[0].ally_perception_radius;
+    float *linked_variables = malloc(sizeof(float)*BOID_COUNT);
+    for(int i=0; i<BOID_COUNT; i++){
+        linked_variables[i] = boids[i].ally_perception_radius;
+    }
+    sliders[0].linked_variables = linked_variables;
     sliders[0].is_dragging = false;
 
     // UPDATE
