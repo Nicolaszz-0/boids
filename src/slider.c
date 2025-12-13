@@ -29,9 +29,10 @@ void update_sliders(slider_t *sliders, int slider_count, SDL_Event *event){
                 // Update current value
                 float ratio = (float)(slider->handle.x - slider->track.x) / (slider->track.w - slider->handle.w);
                 slider->current_value = slider->min_value + ratio * (slider->max_value - slider->min_value);
-                // Update linked variable
-                if(slider->linked_variable)
-                    *(slider->linked_variable) = slider->current_value;
+                // Update linked variables
+                if(slider->linked_variables)
+                    for (int i = 0; i < slider->linked_variable_count; i++)
+                        slider->linked_variables[i] = slider->current_value;
             }
         }
     }

@@ -9,7 +9,8 @@ typedef struct Slider{
     float min_value;
     float max_value;
     float current_value;
-    float *linked_variable;
+    float *linked_variables;
+    int linked_variable_count;
     bool is_dragging;
 } slider_t;
 
