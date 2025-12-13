@@ -4,6 +4,8 @@
 #include <stdint.h>
 
 #include "boid.h"
+#include "predator.h"
+#include "slider.h"
 
 /*Builds the vertices and indices representation for a single boid */
 void build_boid_vertices(boid_t *boid, uint32_t color, SDL_Vertex *out_vertices, int *out_indices, int vertex_offset);
