@@ -2,14 +2,15 @@
 #include <stdlib.h>
 #include <time.h>
 #include <SDL2/SDL.h>
+#include <stdbool.h>
 
 #include "headers/boid.h"
 #include "headers/predator.h"
 #include "headers/utils.h"
 #include "headers/window.h"
+#include "headers/vector2.h"
+#include "headers/slider.h"
 
-#define TRUE 1
-#define FALSE 0
 #define COLOR_WHITE 0xFFFFFFFF
 #define COLOR_BLACK 0x00000000
 #define COLOR_GREY 0x80808080
@@ -53,17 +54,32 @@ int main(){
     predator->max_speed = 220.0f;
     predator->acceleration = 1.02f;
     predator->reactivity = 7.0f;
+    // Slider for ally perception radius
+    slider_t *sliders = malloc(sizeof(slider_t));
+    sliders[0].track = (SDL_Rect){50, HEIGHT - 60, 200, 10};
+    sliders[0].handle = (SDL_Rect){50, HEIGHT - 65, 20, 20};
+    sliders[0].min_value = 10.0f;
+    sliders[0].max_value = 100.0f;
+    sliders[0].current_value = 50.0f;
+    sliders[0].linked_variable = &boids[0].ally_perception_radius;
+    sliders[0].is_dragging = false;
 
     // UPDATE
     SDL_Event event;
-    int is_running = TRUE;
+    int is_running = true;
     while (is_running){
         // Polling events
         while (SDL_PollEvent(&event)){
-            if(event.type == SDL_QUIT) is_running = FALSE;
+            if(event.type == SDL_QUIT) is_running = false;
+
+            if(event.type == SDL_MOUSEBUTTONDOWN || event.type == SDL_MOUSEBUTTONUP || event.type == SDL_MOUSEMOTION){
+                update_sliders(sliders, 1, &event);
+            }
         }
         SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
+
+        draw_sliders(renderer, sliders, 1);
 
         update_predator(predator, boids, 1, BOID_COUNT, 0.016f);
         draw_predators_batch(renderer, predator, 1, COLOR_RED);
