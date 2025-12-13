@@ -4,6 +4,7 @@
 
 #include "headers/boid.h"
 #include "headers/predator.h"
+#include "headers/slider.h"
 
 void build_boid_vertices(boid_t *boid, uint32_t color, SDL_Vertex *out_vertices, int *out_indices, int vertex_offset){
     // Boid attributes
@@ -104,4 +105,16 @@ void draw_predators_batch(SDL_Renderer *renderer, predator_t *predators, int cou
     
     free(vertices);
     free(indices);
+}
+
+void draw_sliders(SDL_Renderer *renderer, slider_t *sliders, int slider_count){
+    for(int i = 0; i < slider_count; i++){
+        slider_t *slider = &sliders[i];
+        // Draw track
+        SDL_SetRenderDrawColor(renderer, 100, 100, 100, 255);
+        SDL_RenderFillRect(renderer, &slider->track);
+        // Draw handle
+        SDL_SetRenderDrawColor(renderer, 200, 200, 200, 255);
+        SDL_RenderFillRect(renderer, &slider->handle);
+    }
 }

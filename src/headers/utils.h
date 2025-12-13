@@ -16,3 +16,6 @@ void build_predator_vertices(predator_t *predator, uint32_t color, SDL_Vertex *o
 
 /*Draws a batch of predators to the renderer */
 void draw_predators_batch(SDL_Renderer *renderer, predator_t *predators, int count, uint32_t color);
+
+/*Draws sliders to the renderer */
+void draw_sliders(SDL_Renderer *renderer, slider_t *sliders, int slider_count);
